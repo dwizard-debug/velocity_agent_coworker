@@ -109,14 +109,52 @@ async function askVelocityAgent(question) {
   if (!res.ok) {
     throw new Error(`unifiedAnswer-secured failed (${res.status}): ${text.slice(0, 800)}`);
   }
+  return extractAnswer(text);
+}
 
-  // The pipeline usually returns JSON; surface the answer field if present, else raw text.
+/**
+ * The secured sequence returns `{statusCode, headers, body:"<stringified JSON>"}`, and that
+ * inner JSON is the answerService result `{answer, sources, meta, ...}`. Unwrap both layers and
+ * return a clean answer string with any source links appended.
+ * @param {string} text raw HTTP response body
+ * @returns {string}
+ */
+function extractAnswer(text) {
+  let outer;
   try {
-    const data = JSON.parse(text);
-    return data.answer || data.body?.answer || JSON.stringify(data, null, 2);
+    outer = JSON.parse(text);
   } catch (_e) {
     return text;
   }
+
+  let payload = outer;
+  if (typeof outer.body === 'string') {
+    try {
+      payload = JSON.parse(outer.body);
+    } catch (_e) {
+      return outer.body;
+    }
+  } else if (outer.body && typeof outer.body === 'object') {
+    payload = outer.body;
+  }
+
+  let answer = payload.answer;
+  if (answer && typeof answer === 'object') {
+    answer = answer.text || answer.content || JSON.stringify(answer);
+  }
+  if (typeof answer !== 'string' || !answer.trim()) {
+    return JSON.stringify(payload, null, 2);
+  }
+
+  const links = [];
+  const sources = Array.isArray(payload.sources) ? payload.sources : [];
+  for (const s of sources) {
+    const url = typeof s === 'string' ? s : s && (s.url || s.sourcelink || s.link);
+    if (url && !links.includes(url)) links.push(url);
+    if (links.length >= 5) break;
+  }
+
+  return links.length ? `${answer.trim()}\n\nSources:\n${links.map((u) => `- ${u}`).join('\n')}` : answer.trim();
 }
 
 // --- MCP tool definition ---------------------------------------------------
