@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "velocity-agent": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/server.js"],
+      "env": {
+        "VELOCITY_BASE_URL": "${VELOCITY_BASE_URL}",
+        "VELOCITY_BOT_KEY": "coworker",
+        "VELOCITY_TENANT_CLIENT_ID": "${VELOCITY_TENANT_CLIENT_ID}",
+        "VELOCITY_TENANT_CLIENT_SECRET": "${VELOCITY_TENANT_CLIENT_SECRET}",
+        "VELOCITY_SERVICE_EMAIL": "${VELOCITY_SERVICE_EMAIL}"
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "velocity-agent",
+  "owner": {
+    "name": "Velocity Agent Team"
+  },
+  "metadata": {
+    "description": "Adobe Velocity Agent surfaces for coworker — unified RAG over Demo Hub and demo-enablement content.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "velocity-agent",
+      "source": "./velocity-agent",
+      "description": "Ask the Adobe Velocity Agent unified RAG pipeline (Demo Hub + demo enablement) from coworker. Provides the `ask_velocity_agent` MCP tool plus a skill that decides when to route questions to it.",
+      "version": "0.1.0",
+      "category": "productivity",
+      "keywords": [
+        "adobe",
+        "velocity-agent",
+        "demo-hub",
+        "rag",
+        "sales-assist"
+      ]
+    }
+  ]
+}

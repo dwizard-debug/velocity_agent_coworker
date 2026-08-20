@@ -1,0 +1,19 @@
+{
+  "name": "velocity-agent",
+  "version": "0.1.0",
+  "description": "Ask Adobe's Velocity Agent unified RAG pipeline (Demo Hub + demo enablement) from coworker. Bundles an MCP tool `ask_velocity_agent` and a skill that decides when to use it. Routes as bot_key `coworker` against the secured endpoint.",
+  "author": {
+    "name": "Velocity Agent Team"
+  },
+  "homepage": "https://github.com/OneAdobe/velocity-agent",
+  "repository": "https://github.com/OneAdobe/velocity-agent",
+  "license": "Apache-2.0",
+  "keywords": [
+    "adobe",
+    "velocity-agent",
+    "demo-hub",
+    "rag",
+    "demo-enablement",
+    "sales-assist"
+  ]
+}
